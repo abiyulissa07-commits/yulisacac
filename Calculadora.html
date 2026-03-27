@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Herramientas de Cálculo</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+margin:0;
+background:#1a1a1a;
+color:white;
+}
+
+nav{
+background:#ff4da6;
+padding:12px;
+text-align:center;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:0 15px;
+font-weight:bold;
+}
+
+nav a:hover{
+color:#ffd6ec;
+}
+
+.titulo{
+text-align:center;
+margin:40px 0;
+font-size:40px;
+}
+
+.contenedor{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:30px;
+}
+
+.caja{
+background:#222;
+padding:30px;
+width:350px;
+border-radius:15px;
+border:2px solid #ff4da6;
+box-shadow:0 0 20px #ff4da6;
+text-align:center;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:10px 0;
+border-radius:8px;
+border:1px solid #ff4da6;
+background:#111;
+color:white;
+}
+
+.botones button{
+background:#ff80bf;
+border:none;
+padding:10px 15px;
+margin:5px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.botones button:hover{
+background:#ff4da6;
+}
+
+.resultado{
+margin-top:15px;
+font-size:18px;
+color:#ff80bf;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="inicio.html">inicio</a>
+<a href="Nosotros.html">Nosotros</a>
+<a href="Servicios.html">Servicios</a>
+<a href="Galeria.html">Galeria</a>
+<a href="Contacto.html">Contacto</a>
+<a href="Calculo.html">Calculo</a>
+</nav>
+
+<h1 class="titulo">Herramientas de Cálculo</h1>
+
+<div class="contenedor">
+
+<!-- CALCULADORA -->
+<div class="caja">
+<h2>Calculadora Básica</h2>
+
+<input type="number" id="num1" placeholder="Número 1">
+<input type="number" id="num2" placeholder="Número 2">
+
+<div class="botones">
+<button onclick="calcular('+')">+</button>
+<button onclick="calcular('-')">-</button>
+<button onclick="calcular('*')">x</button>
+<button onclick="calcular('/')">/</button>
+</div>
+
+<div class="resultado" id="resCalc">Resultado: </div>
+</div>
+
+<!-- CONVERSOR -->
+<div class="caja">
+<h2>Conversor de Temperatura</h2>
+
+<input type="number" id="temp" placeholder="Ingresa temperatura">
+
+<div class="botones">
+<button onclick="cAF()">°C a °F</button>
+<button onclick="fAC()">°F a °C</button>
+</div>
+
+<div class="resultado" id="resTemp"></div>
+</div>
+
+</div>
+
+<script>
+
+// CALCULADORA
+function calcular(op){
+let n1 = parseFloat(document.getElementById("num1").value);
+let n2 = parseFloat(document.getElementById("num2").value);
+let r;
+
+if(op==='+') r = n1 + n2;
+if(op==='-') r = n1 - n2;
+if(op==='*') r = n1 * n2;
+if(op==='/') r = n2 !== 0 ? n1 / n2 : "Error";
+
+document.getElementById("resCalc").innerText = "Resultado: " + r;
+}
+
+// TEMPERATURA
+function cAF(){
+let c = parseFloat(document.getElementById("temp").value);
+let f = (c * 9/5) + 32;
+document.getElementById("resTemp").innerText = c + "°C = " + f.toFixed(2) + "°F";
+}
+
+function fAC(){
+let f = parseFloat(document.getElementById("temp").value);
+let c = (f - 32) * 5/9;
+document.getElementById("resTemp").innerText = f + "°F = " + c.toFixed(2) + "°C";
+}
+
+</script>
+
+</body>
+</html>
